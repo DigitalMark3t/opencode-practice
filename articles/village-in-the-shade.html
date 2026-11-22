@@ -96,6 +96,10 @@
        the wrong theme. It also manages the theme toggle in the header. -->
   <script src="../theme.js"></script>
 
+  <!-- Article-only enhancement: contents highlighting and reading progress.
+       The page is still readable with it blocked, so it is deferred. -->
+  <script src="article.js" defer></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -103,6 +107,12 @@
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+
+  <!-- Reading progress: a thin accent line pinned to the top edge, filled by
+       article.js. Decorative, so it is hidden from assistive technology. -->
+  <div class="reading-progress" aria-hidden="true">
+    <span class="reading-progress-bar"></span>
+  </div>
 
   <!-- ============================================================
        HEADER: the same wordmark, navigation, and theme toggle as the
@@ -177,6 +187,28 @@
         </ul>
       </div>
 
+      <!-- Article contents. On phones and tablets it stays a collapsible
+           <details> block; from 1200px it becomes the sticky rail beside the
+           reading column (article.js opens it there). Every link is a plain
+           in-page anchor, so the list still works with JavaScript blocked. -->
+      <nav class="article-toc" aria-label="Article contents">
+        <p class="article-toc-title">In this article</p>
+
+        <details class="article-toc-details">
+          <summary class="article-toc-summary">In this article</summary>
+
+          <ol class="article-toc-list">
+            <li><a href="#familiar-life">A Familiar Life in an Unfamiliar Village</a></li>
+            <li><a href="#when-farming-isnt-peaceful">When Farming Isn't Always Peaceful</a></li>
+            <li><a href="#the-people">The People Are Another Mystery</a></li>
+            <li><a href="#horror-gimmick">More Than Just a Horror Gimmick</a></li>
+            <li><a href="#familiar-foundation">A Familiar Foundation With a Different Perspective</a></li>
+            <li><a href="#not-everything-is-perfect">Not Everything Is Perfect</a></li>
+            <li><a href="#something-worth-discovering">Something Worth Discovering</a></li>
+          </ol>
+        </details>
+      </nav>
+
       <!-- Opening image, after the title, introduction and metadata. The
            supplied artwork is shown whole: never cropped, resized or
            re-encoded. It is allowed to extend wider than the text column. -->
@@ -231,7 +263,7 @@
           That's where Village in the Shade caught my attention.
         </p>
 
-        <section>
+        <section id="familiar-life">
           <h2>A Familiar Life in an Unfamiliar Village</h2>
 
           <p>
@@ -289,7 +321,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="when-farming-isnt-peaceful">
           <h2>When Farming Isn't Always Peaceful</h2>
 
           <p>
@@ -368,7 +400,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="the-people">
           <h2>The People Are Another Mystery</h2>
 
           <p>
@@ -446,7 +478,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="horror-gimmick">
           <h2>More Than Just a Horror Gimmick</h2>
 
           <p>
@@ -512,7 +544,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="familiar-foundation">
           <h2>A Familiar Foundation With a Different Perspective</h2>
 
           <p>
@@ -576,7 +608,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="not-everything-is-perfect">
           <h2>Not Everything Is Perfect</h2>
 
           <p>
@@ -622,7 +654,7 @@
           </p>
         </section>
 
-        <section>
+        <section id="something-worth-discovering">
           <h2>Something Worth Discovering</h2>
 
           <p>
