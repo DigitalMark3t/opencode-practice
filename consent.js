@@ -3,11 +3,16 @@
 
    A small, dependency-free consent gate for Google Analytics 4.
 
+   Cloudflare Web Analytics is separate: its beacon is written directly into
+   each public page and is not controlled by this file, so it keeps working
+   whether Google Analytics is allowed or rejected.
+
    How it works:
-   - Nothing is sent to Google until the visitor presses "Accept analytics".
+   - Nothing is sent to Google until the visitor presses "Allow Google
+     Analytics".
    - The choice is saved in localStorage (with a sessionStorage fallback) and
      is shared by every page on the site.
-   - "Privacy & analytics settings" in the footer reopens the banner so the
+   - "Google Analytics settings" in the footer reopens the banner so the
      choice can be changed later.
    - Rejecting after accepting sets Google's documented ga-disable flag, sends
      a denied consent update and clears GA cookies, then later page loads do
@@ -208,8 +213,10 @@
 
   /* ------------------------------------------------------------------------
      3. BANNER
-     The markup is created once by this file so the four pages share exactly
-     the same copy and controls. Accept and Reject use the same styling.
+     The markup is created once by this file so every page that loads it shares
+     exactly the same copy and controls. Allow and Reject use the same styling.
+     The copy makes clear that the choice covers Google Analytics only; the
+     Cloudflare beacon runs independently of this banner.
      ------------------------------------------------------------------------ */
 
   function createBanner() {
@@ -217,21 +224,22 @@
     banner.className = "consent-banner";
     banner.setAttribute("role", "region");
     banner.setAttribute("aria-labelledby", "consent-title");
-    banner.setAttribute("aria-describedby", "consent-text");
+    banner.setAttribute("aria-describedby", "consent-text consent-ga-text");
     banner.setAttribute("tabindex", "-1");
     banner.hidden = true;
 
     banner.innerHTML =
       '<div class="consent-inner">' +
         '<div class="consent-copy">' +
-          '<h2 class="consent-title" id="consent-title">Analytics on The Side Path</h2>' +
-          '<p class="consent-text" id="consent-text">The Side Path uses optional analytics to understand how visitors use the website and improve its content. Google Analytics is only activated if you allow it. You can change your preference at any time.</p>' +
+          '<h2 class="consent-title" id="consent-title">Your privacy matters</h2>' +
+          '<p class="consent-text" id="consent-text">The Side Path uses Cloudflare Web Analytics to understand general website usage and performance through a privacy-focused analytics approach that does not use analytics cookies.</p>' +
+          '<p class="consent-text" id="consent-ga-text">With your permission, we also use Google Analytics to collect additional website usage information and better understand how visitors interact with our content.</p>' +
           '<p class="consent-status" data-consent-status hidden></p>' +
         '</div>' +
         '<div class="consent-actions">' +
-          '<button type="button" class="consent-button" data-consent-accept>Accept analytics</button>' +
-          '<button type="button" class="consent-button" data-consent-reject>Reject analytics</button>' +
-          '<a class="consent-privacy-link" href="/privacy.html">Privacy details</a>' +
+          '<button type="button" class="consent-button" data-consent-accept>Allow Google Analytics</button>' +
+          '<button type="button" class="consent-button" data-consent-reject>Reject Google Analytics</button>' +
+          '<a class="consent-privacy-link" href="/privacy.html">Privacy Policy</a>' +
           '<button type="button" class="consent-close-link" data-consent-close hidden>Close</button>' +
         '</div>' +
       '</div>';
@@ -279,8 +287,8 @@
       status.hidden = false;
       status.textContent =
         preference === "granted"
-          ? "Current setting: analytics accepted."
-          : "Current setting: analytics rejected.";
+          ? "Current setting: Google Analytics allowed. This choice does not affect Cloudflare Web Analytics."
+          : "Current setting: Google Analytics rejected. Cloudflare Web Analytics still operates on this site.";
       close.hidden = false;
     } else {
       status.hidden = true;
@@ -367,8 +375,8 @@
 
     announce(
       value === "granted"
-        ? "Analytics accepted. Google Analytics is now active."
-        : "Analytics rejected. Google Analytics will not load."
+        ? "Google Analytics allowed. Cloudflare Web Analytics is not affected."
+        : "Google Analytics rejected. Cloudflare Web Analytics is not affected."
     );
 
     restoreFocus();

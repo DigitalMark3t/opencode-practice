@@ -9,7 +9,7 @@
 
 /* ==========================================================================
    1. FOOTER LINKS
-   "Privacy & analytics settings" is a <button>, but it should read as a
+   "Google Analytics settings" is a <button>, but it should read as a
    quiet footer link. It shares the link treatment with Privacy Policy.
    ========================================================================== */
 
@@ -137,6 +137,12 @@
   line-height: 1.55;
 }
 
+/* The banner explains Cloudflare first, then the optional Google Analytics
+   choice. Keep the two paragraphs visually separate. */
+.consent-text + .consent-text {
+  margin-top: 0.45rem;
+}
+
 .consent-status {
   margin: 0.35rem 0 0;
   color: var(--color-muted);
@@ -150,7 +156,7 @@
   gap: var(--space-sm);
 }
 
-/* Accept and Reject deliberately share one style: neither is emphasised
+/* Allow and Reject deliberately share one style: neither is emphasised
    over the other. */
 .consent-button {
   display: inline-flex;
