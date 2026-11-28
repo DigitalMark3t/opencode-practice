@@ -20,6 +20,7 @@
    13. Editorial page mobile adjustments
    14. Homepage editorial spotlight
    15. Not found page
+   16. Catalogue profile page
    ========================================================================== */
 
 
@@ -1871,5 +1872,680 @@ footer {
 @media (max-width: 600px) {
   .not-found {
     padding-block: var(--space-2xl) var(--space-xl);
+  }
+}
+
+/* ==========================================================================
+   16. CATALOGUE PROFILE PAGE
+   A dedicated game profile that reuses the shared header, footer, tokens,
+   and typography. Every rule below is scoped to the profile page's own
+   classes, so the catalogue and editorial pages are untouched.
+   ========================================================================== */
+
+.profile-shell {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3.5rem, 8vw, 6rem);
+}
+
+/* A screen-reader-only label for the facts strip and any other place where
+   a heading is useful to assistive technology but not to the eye. */
+.profile-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Breadcrumb ------------------------------------------------------------- */
+
+.profile-breadcrumb {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.profile-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.profile-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 0.4rem;
+  color: var(--color-border-strong);
+}
+
+.profile-breadcrumb a {
+  color: var(--color-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.profile-breadcrumb a:hover {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent-soft);
+}
+
+.profile-breadcrumb a:focus-visible {
+  color: var(--color-text);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.profile-breadcrumb [aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+.profile-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block: 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.profile-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 var(--space-md);
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-eyebrow::before {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+}
+
+.profile-eyebrow span {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.profile-hero h1 {
+  max-width: 13ch;
+  margin: 0 0 var(--space-md);
+  font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.profile-dek {
+  max-width: 34ch;
+  margin: 0 0 var(--space-md);
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.35;
+}
+
+.profile-intro {
+  max-width: 52ch;
+  margin: 0 0 var(--space-lg);
+  color: var(--color-muted);
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.profile-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.profile-button--primary {
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+.profile-button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-accent);
+}
+
+.profile-button--secondary {
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+}
+
+.profile-button--secondary:hover {
+  background-color: var(--color-accent-wash);
+  border-color: var(--color-accent-soft);
+}
+
+.profile-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.profile-hero-media {
+  margin: 0;
+}
+
+/* Images are always shown whole. Width and height attributes preserve the
+   natural aspect ratio, so nothing is cropped or distorted. */
+.profile-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Facts strip ------------------------------------------------------------ */
+
+.profile-facts {
+  margin: 0 0 clamp(2.5rem, 6vw, 4rem);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.profile-facts dl {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-md) var(--space-lg);
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+}
+
+/* Platforms carries the longest value, so it takes two columns on wide
+   screens and keeps the strip to a single balanced row. */
+.profile-fact:last-child {
+  grid-column: span 2;
+}
+
+.profile-fact dt {
+  color: var(--color-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-fact dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Sections --------------------------------------------------------------- */
+
+.profile-section {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: var(--space-lg);
+}
+
+.profile-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.profile-section-head > div {
+  flex: 1 1 22rem;
+}
+
+.profile-kicker {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-section h2 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.profile-section-intro {
+  flex: 1 1 16rem;
+  max-width: 38ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+/* Two-column image and copy ---------------------------------------------- */
+
+.profile-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.profile-figure {
+  margin: 0;
+}
+
+.profile-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.profile-figure figcaption {
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.profile-copy p {
+  max-width: 58ch;
+  margin: 0 0 var(--space-md);
+  color: var(--color-muted);
+}
+
+.profile-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.profile-copy strong {
+  color: var(--color-text);
+}
+
+/* A compact, scannable list of confirmed activities. */
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-tags li {
+  padding: 0.35rem 0.8rem;
+  color: var(--color-accent);
+  background-color: var(--color-accent-wash);
+  border: 1px solid var(--color-accent-border);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* The village code, set apart as a short quotation. */
+.profile-rules {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-surface);
+  border-left: 3px solid var(--color-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.profile-rules p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  line-height: 1.45;
+}
+
+/* Peaceful Life Mode ----------------------------------------------------- */
+
+.profile-mode {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.profile-mode-copy {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.profile-mode-copy h3 {
+  margin: 0 0 var(--space-sm);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+}
+
+.profile-mode-copy p {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.profile-mode-copy p + p {
+  margin-top: var(--space-sm);
+}
+
+.profile-mode-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: var(--color-accent-wash);
+  border-left: 1px solid var(--color-border);
+}
+
+.profile-aside-label {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-mode-aside p:last-child {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* The Side Path perspective ---------------------------------------------- */
+
+.profile-perspective-panel {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-secondary);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.profile-perspective-panel h2 {
+  max-width: 24ch;
+}
+
+.profile-perspective-text {
+  max-width: 68ch;
+  margin: var(--space-md) 0 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  line-height: 1.55;
+}
+
+/* Related editorial ------------------------------------------------------ */
+
+.profile-related {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  padding: var(--space-sm);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.profile-related:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent-soft);
+  box-shadow: var(--shadow-accent);
+}
+
+.profile-related:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.profile-related img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius-lg) - 4px);
+}
+
+.profile-related-copy {
+  min-width: 0;
+  padding-right: var(--space-sm);
+}
+
+.profile-related-label {
+  margin: 0 0 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-related h3 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+}
+
+.profile-related-description {
+  max-width: 52ch;
+  margin: 0 0 var(--space-sm);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.profile-related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+
+.profile-related:hover .profile-related-link {
+  color: var(--color-text);
+}
+
+/* Official links --------------------------------------------------------- */
+
+.profile-links {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  background-color: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.profile-links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem var(--space-md);
+  padding: var(--space-md);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.profile-links a:hover {
+  background-color: var(--color-accent-wash);
+}
+
+.profile-links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.profile-link-label {
+  font-weight: 600;
+}
+
+.profile-link-note {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.profile-link-arrow {
+  margin-left: auto;
+  color: var(--color-accent);
+}
+
+.profile-note {
+  max-width: 66ch;
+  margin: var(--space-md) 0 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.profile-back {
+  margin: var(--space-lg) 0 0;
+}
+
+.profile-back a {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.25rem;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.profile-back a:hover {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent-soft);
+}
+
+.profile-back a:focus-visible {
+  color: var(--color-text);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Medium widths: three fact columns keep the strip readable. The platforms
+   value spans the last two columns so the row stays balanced. */
+@media (max-width: 1000px) {
+  .profile-facts dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablet: one column, with the hero artwork leading. */
+@media (max-width: 900px) {
+  .profile-hero {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .profile-hero-media {
+    order: -1;
+  }
+
+  .profile-hero h1 {
+    max-width: none;
+  }
+
+  .profile-split {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-mode {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-mode-aside {
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+@media (max-width: 700px) {
+  .profile-related {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-related-copy {
+    padding: 0 var(--space-sm) var(--space-sm);
+  }
+}
+
+/* Mobile: tighter spacing and full-width actions. */
+@media (max-width: 600px) {
+  .profile-shell {
+    padding-block: var(--space-md) var(--space-2xl);
+  }
+
+  .profile-section-head {
+    display: block;
+  }
+
+  .profile-section-intro {
+    margin-top: var(--space-sm);
+  }
+
+  .profile-hero h1 {
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
+  }
+
+  .profile-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .profile-button {
+    justify-content: center;
+  }
+
+  .profile-facts dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: var(--space-md);
   }
 }
