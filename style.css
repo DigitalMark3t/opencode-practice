@@ -969,6 +969,45 @@ footer {
   color: var(--color-text);
 }
 
+/* Social channels sit under the wordmark. It is a list so a second channel
+   needs no layout change, and the links borrow the footer navigation's quiet
+   treatment so the row reads as part of the same footer. */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding-block: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.footer-social a:hover {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent-soft);
+}
+
+.footer-social a:focus-visible {
+  color: var(--color-text);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
 /* Footer links use the same quiet uppercase treatment as the header. */
 .footer-nav ul {
   display: flex;
