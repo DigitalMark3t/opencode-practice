@@ -756,8 +756,9 @@ main {
 
 /* Exactly one primary image per card, in landscape. Cards without a supplied
    asset keep an intentional CSS-drawn placeholder: no screenshots, no
-   generated game art, and no overlays or image labels. The 16:9 ratio matches
-   the supplied artwork, so nothing is cropped. */
+   generated game art, and no overlays or image labels. The 16:9 frame is the
+   card treatment: a wider key art is cropped to it on purpose (see
+   .card-media--left below), while article and profile pages show it whole. */
 .card-media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -776,8 +777,9 @@ main {
   object-fit: cover;
 }
 
-/* The Bravely Default key art is 2:1, wider than the card's 16:9 frame.
-   Anchoring it to the left keeps the wordmark in view. */
+/* Bravely Default's key art is 2:1, so the 16:9 card frame crops it. The
+   crop is intentional for cards and anchored left so the logo stays in view;
+   the profile page for the same game shows the artwork whole. */
 .card-media--left img {
   object-position: left center;
 }
@@ -1060,6 +1062,19 @@ footer {
 .footer-legal p + p {
   margin-top: var(--space-xs);
   max-width: 72ch;
+}
+
+/* Legal links keep the small-print look; without this they fall back to the
+   browser's default link colour, which is unreadable in dark mode. */
+.footer-legal a {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent-soft);
+  text-underline-offset: 0.2em;
+}
+
+.footer-legal a:hover {
+  color: var(--color-text);
+  text-decoration-color: currentColor;
 }
 
 /* ==========================================================================
@@ -1374,6 +1389,61 @@ footer {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
   border-radius: var(--radius-sm);
+}
+
+/* Article sources ---------------------------------------------------------
+   Small print after the essay. It sits outside .article-body on purpose, so
+   the reading-progress bar and the contents rail still measure the essay. */
+
+.article-sources {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.article-sources-title {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.article-sources ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.article-sources li + li {
+  margin-top: var(--space-xs);
+}
+
+.article-sources a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-soft);
+  text-underline-offset: 0.2em;
+}
+
+.article-sources a:hover {
+  color: var(--color-text);
+  text-decoration-color: currentColor;
+}
+
+.article-sources a:focus-visible {
+  color: var(--color-text);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.article-sources-note {
+  margin: var(--space-md) 0 0;
+  font-size: 0.78rem;
 }
 
 /* Article navigation ------------------------------------------------------
