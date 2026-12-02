@@ -5,7 +5,8 @@
    colour theme to show and remembers a manual choice.
 
    Order of preference:
-   1. A saved choice in localStorage (the visitor pressed a theme option).
+   1. A saved choice in localStorage: "light", "dark", or "system", which
+      keeps following the operating system.
    2. The operating system setting (prefers-color-scheme).
 
    The file is loaded in the <head> without "defer", before the stylesheet,
@@ -30,7 +31,9 @@
   function readPreference() {
     try {
       var saved = window.localStorage.getItem(STORAGE_KEY);
-      return saved === "light" || saved === "dark" ? saved : null;
+      return saved === "light" || saved === "dark" || saved === "system"
+        ? saved
+        : null;
     } catch (error) {
       return null;
     }
@@ -48,6 +51,16 @@
     return systemTheme.matches ? "dark" : "light";
   }
 
+  /* "system" is a standing instruction rather than a colour, so it is
+     resolved afresh every time: anything that is not an explicit light or
+     dark choice follows the operating system, which is also what a first
+     visit does while nothing is stored. */
+  function resolveTheme(preference) {
+    return preference === "light" || preference === "dark"
+      ? preference
+      : systemPreference();
+  }
+
 
   /* ------------------------------------------------------------------------
      2. APPLYING THE THEME
@@ -55,17 +68,37 @@
      swaps its palette tokens. Every theme option is kept in sync from here.
      ------------------------------------------------------------------------ */
 
-  function currentTheme() {
+  var THEME_LABELS = {
+    light: "Light theme",
+    dark: "Dark theme",
+    system: "Match system theme"
+  };
+
+  /* Which button is highlighted. An explicit choice highlights itself, but an
+     empty store means "follow the system and show the look that is actually
+     on screen", so the third button stays quiet until it is chosen. */
+  function pressedOption(preference) {
+    if (
+      preference === "light" ||
+      preference === "dark" ||
+      preference === "system"
+    ) {
+      return preference;
+    }
+
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
-  function updateToggles(theme) {
+  /* The buttons report the state rather than a stored string, while
+     <html data-theme> always holds the resolved "light" or "dark" value that
+     the stylesheet reads. */
+  function updateToggles(choice) {
     var options = document.querySelectorAll("[data-theme-value]");
 
     options.forEach(function (option) {
       var value = option.getAttribute("data-theme-value");
-      var isActive = value === theme;
-      var label = value === "dark" ? "Dark theme" : "Light theme";
+      var isActive = value === choice;
+      var label = THEME_LABELS[value] || "Theme";
 
       option.setAttribute("aria-label", label);
       option.setAttribute("aria-pressed", isActive ? "true" : "false");
@@ -73,28 +106,31 @@
     });
   }
 
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    updateToggles(theme);
+  function applyTheme(preference) {
+    root.setAttribute("data-theme", resolveTheme(preference));
+    updateToggles(pressedOption(preference));
   }
 
 
   /* ------------------------------------------------------------------------
      3. RESOLVE THE STARTING THEME
+     The stored choice may be light, dark, "system", or nothing at all;
+     applyTheme resolves the colour and highlights the button that matches.
      ------------------------------------------------------------------------ */
 
-  applyTheme(readPreference() || systemPreference());
+  applyTheme(readPreference());
 
 
   /* ------------------------------------------------------------------------
      4. WIRE UP THE THEME OPTIONS
      The switcher ships with the "hidden" attribute so it never appears as a
-     dead control when JavaScript is unavailable. Each button selects its own
-     theme directly, and aria-pressed exposes the current selection.
+     dead control when JavaScript is unavailable. Each button stores its own
+     choice — light, dark, or follow the system — and aria-pressed exposes
+     the button that matches the current state.
      ------------------------------------------------------------------------ */
 
   function wireToggles() {
-    updateToggles(currentTheme());
+    updateToggles(pressedOption(readPreference()));
 
     var switchers = document.querySelectorAll("[data-theme-toggle]");
 
@@ -106,14 +142,14 @@
 
     options.forEach(function (option) {
       option.addEventListener("click", function () {
-        var theme = option.getAttribute("data-theme-value");
+        var choice = option.getAttribute("data-theme-value");
 
-        if (theme !== "light" && theme !== "dark") {
+        if (choice !== "light" && choice !== "dark" && choice !== "system") {
           return;
         }
 
-        savePreference(theme);
-        applyTheme(theme);
+        savePreference(choice);
+        applyTheme(choice);
       });
     });
   }
@@ -127,13 +163,16 @@
 
   /* ------------------------------------------------------------------------
      5. FOLLOW LATER CHANGES
-     - The operating system theme only matters while no manual choice exists.
+     - The operating system theme matters while the visitor is following the
+       system: either nothing is stored yet, or "system" was chosen.
      - The storage event keeps a second open tab in sync.
      ------------------------------------------------------------------------ */
 
   function handleSystemChange() {
-    if (readPreference() === null) {
-      applyTheme(systemPreference());
+    var preference = readPreference();
+
+    if (preference === null || preference === "system") {
+      applyTheme("system");
     }
   }
 
@@ -148,6 +187,6 @@
       return;
     }
 
-    applyTheme(readPreference() || systemPreference());
+    applyTheme(readPreference());
   });
 })();

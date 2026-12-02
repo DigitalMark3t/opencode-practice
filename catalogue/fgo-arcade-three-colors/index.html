@@ -94,15 +94,19 @@
        the wrong theme. It also manages the theme toggle in the header. -->
   <script src="/theme.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <!-- The two typefaces are served from this site; see assets/fonts and the
+       @font-face block at the top of style.css. -->
 
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/consent.css">
   <script src="/consent.js" defer></script>
 </head>
 <body>
+
+  <!-- Skip link: the first focusable element on the page, so a keyboard
+       visitor can jump past the header and straight into the content. It
+       stays off-screen until it receives focus. -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- ============================================================
        HEADER: the same wordmark, navigation, and theme toggle as the
@@ -139,11 +143,18 @@
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
+
+        <button class="theme-option" type="button" data-theme-value="system" aria-label="Match system theme" aria-pressed="false">
+          <svg class="theme-option-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="profile-shell">
+  <main class="profile-shell" id="main-content">
 
     <!-- Breadcrumb: the visitor's position in the catalogue. -->
     <nav class="profile-breadcrumb" aria-label="Breadcrumb">

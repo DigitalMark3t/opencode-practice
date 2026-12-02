@@ -244,7 +244,17 @@
         '</div>' +
       '</div>';
 
-    document.body.appendChild(banner);
+    /* The banner is placed just before the header instead of at the end of
+       the body, so a keyboard visitor reaches Allow and Reject early: right
+       after the skip link, before the page itself. It stays a non-modal
+       region and never takes focus on its own. */
+    var header = document.querySelector("body > header");
+
+    if (header) {
+      document.body.insertBefore(banner, header);
+    } else {
+      document.body.appendChild(banner);
+    }
 
     announcer = document.createElement("p");
     announcer.className = "consent-visually-hidden";

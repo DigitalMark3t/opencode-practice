@@ -51,16 +51,31 @@
        the wrong theme. It also manages the theme toggle in the header. -->
   <script src="theme.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-
+  <!-- The two typefaces are served from this site; see assets/fonts and the
+       @font-face block at the top of style.css. No font request leaves the
+       page, so the privacy policy has no third-party font section. -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/consent.css">
+
+  <!-- Without JavaScript the catalogue controls cannot filter anything, so
+       they are hidden and the note inside the catalogue section explains
+       that every entry is listed. Only this page has such controls. -->
+  <noscript>
+    <style>
+      .catalogue-controls {
+        display: none;
+      }
+    </style>
+  </noscript>
   <script src="script.js" defer></script>
   <script src="/consent.js" defer></script>
 </head>
 <body>
+
+  <!-- Skip link: the first focusable element on the page, so a keyboard
+       visitor can jump past the header and straight into the content. It
+       stays off-screen until it receives focus. -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- ============================================================
        HEADER: the wordmark, two navigation links, and the theme
@@ -97,6 +112,13 @@
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
           </svg>
         </button>
+
+        <button class="theme-option" type="button" data-theme-value="system" aria-label="Match system theme" aria-pressed="false">
+          <svg class="theme-option-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -105,7 +127,7 @@
        MAIN: the main content of the page.
        Everything that is not the header or footer lives in here.
        ============================================================ -->
-  <main>
+  <main id="main-content">
 
     <!-- HERO SECTION: the introduction, a clear route into the catalogue,
          and a three-image visual sampler. -->
@@ -207,6 +229,16 @@
          self-contained piece of content that makes sense on its own. -->
     <section id="featured">
       <h2>Game Catalogue</h2>
+
+      <!-- Without JavaScript the controls below cannot filter anything, so
+           the no-JavaScript style in the head hides them and this note takes
+           their place. Every entry is always in the markup. -->
+      <noscript>
+        <p class="catalogue-noscript">
+          Filtering needs JavaScript, so the search and filters are hidden
+          and every catalogue entry is listed below.
+        </p>
+      </noscript>
 
       <!-- CATALOGUE CONTROLS: search, pillar buttons, a compact genre
            dropdown, the result count, and a clear action. All of the
