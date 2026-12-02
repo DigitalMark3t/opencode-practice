@@ -108,6 +108,11 @@
   <!-- The two typefaces are served from this site; see assets/fonts and the
        @font-face block at the top of style.css. -->
 
+  <!-- The latin files are preloaded so the first paint does not wait for
+       the stylesheet to discover them. The latin-ext files are not: only
+       the article needs one, and seven pages would pay for it needlessly. -->
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/consent.css">
   <script src="/consent.js" defer></script>

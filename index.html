@@ -54,6 +54,12 @@
   <!-- The two typefaces are served from this site; see assets/fonts and the
        @font-face block at the top of style.css. No font request leaves the
        page, so the privacy policy has no third-party font section. -->
+
+  <!-- The latin files are preloaded so the first paint does not wait for
+       the stylesheet to discover them. The latin-ext files are not: only
+       the article needs one, and seven pages would pay for it needlessly. -->
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="/consent.css">
 
@@ -264,6 +270,7 @@
               <option value="all">All genres</option>
               <option value="jrpg">JRPG</option>
               <option value="life-simulation">Life Simulation</option>
+              <option value="action">Action</option>
             </select>
           </div>
 
@@ -388,6 +395,7 @@
 
       <article class="catalogue-card"
                data-category="community"
+               data-genre="action"
                data-platform="Windows, Linux, Android (experimental)"
                data-search="mhgu recomp monster hunter generations ultimate recompilation native pc port static recompilation windows linux android">
         <div class="card-media">
@@ -430,6 +438,7 @@
 
       <article class="catalogue-card"
                data-category="community"
+               data-genre="action"
                data-platform="PC (local environment)"
                data-search="fgo arcade fate grand order arcade ver three colors three colors cloud23333 community pc revival local environment local server english indonesian japanese korean portuguese russian localization nvidia amd intel gpu offline dual instance lan peer to peer p2p arcade preservation">
         <div class="card-media">

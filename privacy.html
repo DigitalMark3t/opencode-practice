@@ -19,7 +19,33 @@
   <meta property="og:title" content="Privacy Policy — The Side Path">
   <meta property="og:description" content="How The Side Path uses Cloudflare Web Analytics and optional Google Analytics, what each service measures, and how to change your Google Analytics preference.">
   <meta property="og:url" content="https://thesidepath.web.id/privacy.html">
+  <meta property="og:image" content="https://thesidepath.web.id/assets/articles/village-in-the-shade/article-opening.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Key art for Village in the Shade: a young villager waters a seedling on a sunlit path, beneath a worn yellow warning sign, with the mountain village and its fields beyond.">
   <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Policy — The Side Path">
+  <meta name="twitter:description" content="How The Side Path uses Cloudflare Web Analytics and optional Google Analytics, what each service measures, and how to change your Google Analytics preference.">
+  <meta name="twitter:image" content="https://thesidepath.web.id/assets/articles/village-in-the-shade/article-opening.webp">
+  <meta name="twitter:image:alt" content="Key art for Village in the Shade: a young villager waters a seedling on a sunlit path, beneath a worn yellow warning sign, with the mountain village and its fields beyond.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://thesidepath.web.id/privacy.html",
+    "url": "https://thesidepath.web.id/privacy.html",
+    "name": "Privacy Policy — The Side Path",
+    "description": "How The Side Path uses Cloudflare Web Analytics and optional Google Analytics, what each service measures, and how to change your Google Analytics preference.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@id": "https://thesidepath.web.id/#website"
+    }
+  }
+  </script>
 
   <!-- Shared theme setup runs before the stylesheet so there is no flash of
        the wrong theme. It also manages the theme toggle in the header. -->
@@ -28,6 +54,11 @@
   <!-- The two typefaces are served from this site; see assets/fonts and the
        @font-face block at the top of style.css. -->
 
+  <!-- The latin files are preloaded so the first paint does not wait for
+       the stylesheet to discover them. The latin-ext files are not: only
+       the article needs one, and seven pages would pay for it needlessly. -->
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/consent.css">
   <script src="/consent.js" defer></script>
